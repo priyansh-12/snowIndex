@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1a30">
+<title>A letter for Anushi</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #0a1a30; font-family: "Kalam", "Segoe Print", "Comic Sans MS", cursive; }
+  #open { position: fixed; opacity: 0; }
+
+  /* ----- night sky ----- */
+  .sky { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#0a1a30, #17375c 50%, #55729f 85%); }
+  .sky > * { position: absolute; }
+  .stars { inset: 0 0 35%; animation: twinkle 4s ease-in-out infinite alternate;
+    background: radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 120px 95px, #cfe0ff, transparent), radial-gradient(1.8px 1.8px at 185px 30px, #ffeec2, transparent), radial-gradient(1px 1px at 75px 150px, #fff, transparent);
+    background-size: 220px 180px; }
+  .aurora { inset: -10% -20% 35%; filter: blur(26px); opacity: .3; transition: opacity 2.5s;
+    background: repeating-linear-gradient(94deg, transparent 0 4%, #4fe0b0 9%, #62b9e6 13%, transparent 20%, #a58be8 26%, transparent 32%); background-size: 170% 100%;
+    -webkit-mask-image: radial-gradient(60% 45% at 50% 45%, #000, transparent); mask-image: radial-gradient(60% 45% at 50% 45%, #000, transparent);
+    animation: drift 30s ease-in-out infinite alternate; }
+  .forest { left: 0; bottom: 0; width: 100%; height: 46%; }
+  .snow { inset: -400px 0 0; pointer-events: none; }
+  .snow.a { background: radial-gradient(1.6px 1.6px at 40px 60px, #fff, transparent), radial-gradient(1.4px 1.4px at 150px 130px, #fff, transparent), radial-gradient(1.8px 1.8px at 95px 175px, #fff, transparent); background-size: 200px 200px; animation: fall 24s linear infinite; }
+  .snow.b { background: radial-gradient(3.5px 3.5px at 80px 90px, #fff 40%, transparent), radial-gradient(2.6px 2.6px at 290px 220px, #fff 40%, transparent), radial-gradient(4px 4px at 190px 350px, #fff 30%, transparent); background-size: 400px 400px; opacity: .8; animation: fall 13s linear infinite; }
+  #open:checked ~ .sky .aurora { opacity: .85; }
+
+  .screen {
+    position: fixed; inset: 0; height: 100vh; height: 100svh; padding: 12px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+
+  /* ----- envelope ----- */
+  .closed {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 16px; text-align: center; color: #fff8e8; cursor: pointer; transition: opacity .5s, visibility .5s; -webkit-tap-highlight-color: transparent;
+  }
+  .closed small { font-size: 1.15rem; color: #d3e1f4; }
+  .closed b { font: 400 clamp(2.7rem, min(13vw, 9vh), 4.6rem)/1.15 "Great Vibes", "Snell Roundhand", cursive; margin-bottom: clamp(18px, 5vh, 44px); overflow-wrap: anywhere; }
+  .env { position: relative; width: min(330px, 78vw, 52vh); aspect-ratio: 320 / 210; perspective: 900px; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 20px 24px rgba(5, 15, 35, .5)); }
+  .env::before { content: ""; position: absolute; inset: -45%; background: radial-gradient(closest-side, rgba(255, 200, 110, .5), transparent); }
+  .env > * { position: absolute; left: 0; top: 0; width: 100%; }
+  .env .paper { left: 5%; top: 6%; width: 90%; height: 80%; background: #fffaf0; border-radius: 4px; transition: transform .7s ease-out; }
+  .env .flap { transform-origin: top; transition: transform .6s ease-in-out; }
+  .env .seal { left: 38.5%; top: 41%; width: 23%; transition: transform .35s, opacity .35s; animation: beat 2.2s ease-in-out infinite; }
+  .tap { margin-top: clamp(20px, 5vh, 40px); padding: 9px 26px 7px; border-radius: 99px; background: #ffd27a; color: #3a2410; font-weight: 700; font-size: 1.15rem; }
+  #open:focus-visible ~ .screen .tap { outline: 3px solid #fff; outline-offset: 4px; }
+
+  /* seal breaks, flap lifts, paper slides up, letter appears */
+  #open:checked ~ .screen .seal { animation: none; opacity: 0; transform: scale(1.6) rotate(12deg); }
+  #open:checked ~ .screen .flap { transform: rotateX(178deg); transition-delay: .2s; z-index: -1; }
+  #open:checked ~ .screen .paper { transform: translateY(-45%); transition-delay: .7s; }
+  #open:checked ~ .screen .closed { opacity: 0; visibility: hidden; transition-delay: 1.2s; pointer-events: none; }
+
+  /* ----- letter ----- */
+  .letter, .close { display: none; }
+  .letter {
+    position: relative; width: 100%; max-width: 620px; min-height: 0; overflow-y: auto; padding: 18px clamp(20px, 5.5vw, 58px) 18px;
+    color: #26364f; border-radius: 6px; font-size: clamp(13px, min(3.9vw, 2.05vh), 20px); line-height: 1.45; overflow-wrap: anywhere;
+    background: radial-gradient(120% 90% at 50% 30%, #fffaf0, #f6e8c9);
+    box-shadow: inset 0 0 0 6px #fdf5e2, inset 0 0 0 7.5px #cfa24e, 0 24px 60px rgba(5, 15, 35, .55), 0 0 90px rgba(255, 200, 110, .28);
+  }
+  .corner { position: absolute; width: clamp(46px, 9vh, 78px); top: 10px; right: 10px; transform: scaleX(-1); }
+  .letter h1 { font: 400 2.3em/1.2 "Great Vibes", "Snell Roundhand", cursive; color: #b5382f; margin-bottom: .2em; padding-right: 1.3em; }
+  .letter p { margin-bottom: .5em; animation: ink .9s ease-out 2.9s backwards; }
+  .letter h1 + p { animation-delay: 1.9s; }
+  .letter h1 + p + p { animation-delay: 2.4s; }
+  .letter h1 + p::first-letter { font-size: 1.7em; line-height: 1; font-weight: 700; color: #b5382f; }
+  .letter .sign { margin: 0; text-align: right; font: 400 2em/1.2 "Great Vibes", "Snell Roundhand", cursive; color: #b5382f; animation-delay: 3.5s; }
+  .close { flex: none; padding: 8px 22px 6px; border-radius: 99px; background: #ffd27a; color: #3a2410; font-weight: 700; cursor: pointer; }
+  #open:checked ~ .screen .letter { display: block; animation: show 1.1s cubic-bezier(.2, .8, .2, 1) 1.1s backwards; }
+  #open:checked ~ .screen .close { display: block; animation: fade .6s 2.2s backwards; }
+
+  @keyframes twinkle { from { opacity: .5; } }
+  @keyframes drift { to { background-position: 100% 0; } }
+  @keyframes fall { to { transform: translateY(400px); } }
+  @keyframes float { 50% { transform: translateY(-9px); } }
+  @keyframes beat { 0%, 35%, 100% { transform: none; } 15% { transform: scale(1.12); } }
+  @keyframes show { from { opacity: 0; transform: translateY(90px) scale(.6); } }
+  @keyframes ink { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<input type="checkbox" id="open" autocomplete="off" aria-label="Open the letter">
+
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="aurora"></div>
+  <svg class="forest" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+    <defs><path id="t" d="M0-100L13-72L7-73L21-48L12-50L29-22L17-24L35 0H-35L-17-24L-29-22L-12-50L-21-48L-7-73L-13-72Z"/></defs>
+    <path fill="#34557d" d="M0 190L170 80L300 160L460 50L640 170L800 90L960 175L1140 40L1310 160L1450 90L1600 180V420H0Z"/>
+    <path fill="#dfe9f5" opacity=".6" d="M460 50L507 81L478 77L458 96L438 74L414 86ZM1140 40L1188 74L1158 69L1138 90L1116 66L1094 80Z"/>
+    <g fill="#264a6b"><use href="#t" transform="translate(21 242) scale(0.83)"/><use href="#t" transform="translate(64 243) scale(0.83)"/><use href="#t" transform="translate(68 243) scale(0.71)"/><use href="#t" transform="translate(121 233) scale(0.91)"/><use href="#t" transform="translate(149 239) scale(0.61)"/><use href="#t" transform="translate(186 235) scale(0.51)"/><use href="#t" transform="translate(210 241) scale(0.91)"/><use href="#t" transform="translate(239 234) scale(0.86)"/><use href="#t" transform="translate(287 232) scale(0.56)"/><use href="#t" transform="translate(329 235) scale(0.59)"/><use href="#t" transform="translate(365 235) scale(0.89)"/><use href="#t" transform="translate(398 240) scale(0.74)"/><use href="#t" transform="translate(407 240) scale(0.92)"/><use href="#t" transform="translate(465 236) scale(0.90)"/><use href="#t" transform="translate(479 234) scale(0.57)"/><use href="#t" transform="translate(503 239) scale(0.64)"/><use href="#t" transform="translate(534 236) scale(0.81)"/><use href="#t" transform="translate(577 238) scale(0.87)"/><use href="#t" transform="translate(611 240) scale(0.72)"/><use href="#t" transform="translate(636 232) scale(0.94)"/><use href="#t" transform="translate(691 232) scale(0.88)"/><use href="#t" transform="translate(726 239) scale(0.66)"/><use href="#t" transform="translate(734 234) scale(0.52)"/><use href="#t" transform="translate(798 241) scale(0.59)"/><use href="#t" transform="translate(830 236) scale(0.92)"/><use href="#t" transform="translate(845 241) scale(0.74)"/><use href="#t" transform="translate(871 242) scale(0.84)"/><use href="#t" transform="translate(928 243) scale(0.52)"/><use href="#t" transform="translate(937 239) scale(0.65)"/><use href="#t" transform="translate(997 243) scale(0.65)"/><use href="#t" transform="translate(1018 236) scale(0.64)"/><use href="#t" transform="translate(1040 234) scale(0.54)"/><use href="#t" transform="translate(1089 234) scale(0.95)"/><use href="#t" transform="translate(1102 238) scale(0.94)"/><use href="#t" transform="translate(1147 239) scale(0.61)"/><use href="#t" transform="translate(1194 237) scale(0.71)"/><use href="#t" transform="translate(1202 232) scale(0.91)"/><use href="#t" transform="translate(1250 234) scale(0.88)"/><use href="#t" transform="translate(1291 240) scale(0.93)"/><use href="#t" transform="translate(1326 237) scale(0.55)"/><use href="#t" transform="translate(1339 236) scale(0.88)"/><use href="#t" transform="translate(1382 242) scale(0.95)"/><use href="#t" transform="translate(1432 238) scale(0.70)"/><use href="#t" transform="translate(1457 235) scale(0.72)"/><use href="#t" transform="translate(1480 237) scale(0.57)"/><use href="#t" transform="translate(1532 240) scale(0.93)"/><use href="#t" transform="translate(1550 233) scale(0.65)"/><use href="#t" transform="translate(1576 242) scale(0.85)"/></g>
+    <path fill="#7f9bc0" d="M0 240Q400 200 820 238T1600 226V420H0Z"/>
+    <g fill="#193a53"><use href="#t" transform="translate(26 295) scale(1.47)"/><use href="#t" transform="translate(99 295) scale(1.40)"/><use href="#t" transform="translate(149 289) scale(1.42)"/><use href="#t" transform="translate(215 294) scale(1.46)"/><use href="#t" transform="translate(270 294) scale(1.57)"/><use href="#t" transform="translate(341 293) scale(1.01)"/><use href="#t" transform="translate(392 292) scale(1.40)"/><use href="#t" transform="translate(472 296) scale(1.39)"/><use href="#t" transform="translate(518 295) scale(1.39)"/><use href="#t" transform="translate(595 296) scale(1.21)"/><use href="#t" transform="translate(658 298) scale(1.41)"/><use href="#t" transform="translate(722 292) scale(1.31)"/><use href="#t" transform="translate(759 297) scale(1.50)"/><use href="#t" transform="translate(830 295) scale(1.41)"/><use href="#t" transform="translate(900 295) scale(1.10)"/><use href="#t" transform="translate(956 291) scale(1.40)"/><use href="#t" transform="translate(1019 294) scale(1.46)"/><use href="#t" transform="translate(1084 288) scale(1.02)"/><use href="#t" transform="translate(1137 289) scale(1.39)"/><use href="#t" transform="translate(1206 287) scale(1.38)"/><use href="#t" transform="translate(1261 287) scale(1.14)"/><use href="#t" transform="translate(1311 288) scale(1.19)"/><use href="#t" transform="translate(1375 292) scale(1.02)"/><use href="#t" transform="translate(1442 293) scale(1.37)"/><use href="#t" transform="translate(1499 286) scale(1.54)"/><use href="#t" transform="translate(1566 291) scale(1.17)"/></g>
+    <path fill="#b4c8e0" d="M0 298Q380 262 800 294T1600 282V420H0Z"/>
+    <g fill="#0f2a3d"><use href="#t" transform="translate(49 374) scale(2.28)"/><use href="#t" transform="translate(170 371) scale(2.13)"/><use href="#t" transform="translate(309 377) scale(1.94)"/><use href="#t" transform="translate(445 375) scale(2.27)"/><use href="#t" transform="translate(1049 381) scale(2.09)"/><use href="#t" transform="translate(1184 374) scale(2.13)"/><use href="#t" transform="translate(1305 371) scale(1.70)"/><use href="#t" transform="translate(1417 372) scale(2.13)"/><use href="#t" transform="translate(1543 375) scale(2.32)"/></g>
+    <path fill="#eef4fa" d="M0 370Q420 322 860 362T1600 346V420H0Z"/>
+  </svg>
+  <div class="snow a"></div>
+  <div class="snow b"></div>
+</div>
+
+<div class="screen">
+  <label class="closed" for="open">
+    <small>A letter for</small>
+    <b>Anushi</b>
+    <span class="env" aria-hidden="true">
+      <svg viewBox="0 0 320 210"><rect width="320" height="210" rx="8" fill="#a82f27"/></svg>
+      <span class="paper"></span>
+      <svg viewBox="0 0 320 210"><path d="M0 8L160 122L320 8V202Q320 210 312 210H8Q0 210 0 202Z" fill="#ecdab3"/><path d="M2 206L142 100Q160 88 178 100L318 206Q316 210 312 210H8Q4 210 2 206Z" fill="#f8ebcd" stroke="#d3ba86" stroke-width="1.5"/></svg>
+      <svg class="flap" viewBox="0 0 320 130"><path d="M1 5Q2 0 8 0H312Q318 0 319 5L174 122Q160 132 146 122Z" fill="#fdf4de" stroke="#cfa24e" stroke-width="2"/></svg>
+      <svg class="seal" viewBox="0 0 80 80"><path fill="#a82f27" d="M40 3Q52 1 60 10Q73 13 74 27Q82 40 74 51Q74 66 60 69Q50 80 38 75Q24 79 17 67Q4 62 6 48Q-1 36 8 26Q10 11 24 10Q31 2 40 3Z"/><circle cx="40" cy="40" r="26" fill="#c9443a" stroke="#8c251e" stroke-width="2"/><path d="M40 57C17 41 28 25 40 35C52 25 63 41 40 57Z" fill="#ffe2cf"/></svg>
+    </span>
+    <span class="tap">Tap to open</span>
+  </label>
+
+  <div class="letter">
+    <svg class="corner" viewBox="0 0 76 76" aria-hidden="true"><g fill="#2f6b5b"><path d="M4 4Q30 2 40 22Q16 26 4 4Z"/><path d="M4 4Q2 30 22 40Q26 16 4 4Z"/><path d="M34 12Q58 6 72 20Q52 32 34 12Z"/><path d="M12 34Q6 58 20 72Q32 52 12 34Z"/></g><g fill="#c23b31"><circle cx="24" cy="24" r="6"/><circle cx="36" cy="28" r="5"/><circle cx="27" cy="37" r="5"/></g><g fill="#fff" opacity=".6"><circle cx="22" cy="22" r="1.6"/><circle cx="34.5" cy="26.5" r="1.3"/><circle cx="25.5" cy="35.5" r="1.3"/></g></svg>
+    <!-- WRITE YOUR MESSAGE BELOW -->
+    <h1>Dear Anushi,</h1>
+    <p>I am pleased to have a unique friend like you, jiske saath itni achhi vibe match hoti hai. You have such a unique aura ki tum mujh jaise seedhe bande ko bhi bakchodi karne par majboor kar deti ho. 😂</p>
+    <p>You are my bhai jaisi friend, jise na chahte hue bhi banana pada — "Bhai jaisa dost"! But honestly, it's been an amazing experience. Although, IDK what you think about me, dost maanti bhi ho ya nahi, aur agar haan, toh kitna achha dost? 😐 Bata deti toh aur achha hota. 😅</p>
+    <p>One of the best memories with you is of the carnival near Phoenix, jaha tu mujhe le gayi thi and jisme apn ne thoos thoos ke khaya, and I want that ese din aur aaye.</p>
+    <p>Khair, koi na, badiya hai jo bhi hai. 😌 Ek bakchod dost ki need toh puri ho gayi, jo bahar ghoomne ke liye always ready rehti hai. Aur woh chatori aur teekhi teez zubaan — salute to that, especially! 🫡 Missing that zubaan. Bas wapas Indore aa ja, phir jee bhar ke bakchodi karenge! 😂</p>
+    <p class="sign">Priyansh</p>
+    <!-- END OF YOUR MESSAGE -->
+  </div>
+  <label class="close" for="open">Close the letter</label>
+</div>
+</body>
+</html>
